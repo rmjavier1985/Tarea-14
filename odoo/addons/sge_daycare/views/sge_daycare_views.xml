@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Vista árbol del servicio de guardería -->
+    <record id="view_sge_daycare_service_tree" model="ir.ui.view">
+        <field name="name">sge.daycare.service.tree</field>
+        <field name="model">sge.daycare.service</field>
+        <field name="arch" type="xml">
+            <tree string="Servicios de guarderia">
+                <!-- Campos delegados de calendar.event y hr.employee accesibles directamente -->
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="start"/>
+                <field name="stop"/>
+                <field name="age_range"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vista formulario del servicio de guardería -->
+    <record id="view_sge_daycare_service_form" model="ir.ui.view">
+        <field name="name">sge.daycare.service.form</field>
+        <field name="model">sge.daycare.service</field>
+        <field name="arch" type="xml">
+            <form string="Servicio de guarderia">
+                <sheet>
+                    <group>
+                        <!-- name, start y stop vienen delegados desde calendar.event -->
+                        <field name="name" string="Nombre del servicio"/>
+                        <field name="employee_id" string="Monitor"/>
+                        <field name="start" string="Inicio"/>
+                        <field name="stop" string="Fin"/>
+                        <field name="age_range"/>
+                    </group>
+                    <group>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción para abrir la vista de guardería -->
+    <record id="action_sge_daycare_service" model="ir.actions.act_window">
+        <field name="name">Guarderia empleados</field>
+        <field name="res_model">sge.daycare.service</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p>Gestiona los servicios de guarderia para los empleados, vinculados a empleados y eventos.</p>
+        </field>
+    </record>
+
+    <!-- Menú dentro de Recursos Humanos para la guardería -->
+    <menuitem id="menu_sge_daycare_root" name="Guarderia" parent="hr.menu_hr_root" sequence="50" groups="sge_daycare.group_sge_daycare_user"/>
+
+    <menuitem id="menu_sge_daycare_service" name="Servicios de guarderia" parent="menu_sge_daycare_root"
+              action="action_sge_daycare_service" sequence="10" groups="sge_daycare.group_sge_daycare_user"/>
+</odoo>

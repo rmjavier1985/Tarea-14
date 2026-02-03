@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Grupo para usuarios de la guarderia -->
+    <record id="group_sge_daycare_user" model="res.groups">
+        <field name="name">Usuario guarderia empleados</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+    </record>
+</odoo>
